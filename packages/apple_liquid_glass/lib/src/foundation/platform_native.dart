@@ -118,6 +118,13 @@ final class _UIKitReader extends _NativeReader {
 
   static final _duo = objc.checkOSVersion(iOS: objc.Version(27, 1, 0));
 
+  /// Whether UIKit answers reserved regions (`reservedRegionsOfKind:`,
+  /// `UIViewReservedRegionKind.occlusionRegionKind`): iOS 27.1 and later.
+  /// The bindings throw `OsVersionError` before, as an iPad on 27.0 did.
+  static final _reservedRegions = objc.checkOSVersion(
+    iOS: objc.Version(27, 1, 0),
+  );
+
   UIViewController? _controller;
   bool _hingeWatched = false;
   GlassKeyboard? _keyboard;
@@ -257,7 +264,7 @@ final class _UIKitReader extends _NativeReader {
       hingeFlat:
           _hingeStatus == UIHingeStatus.UIHingeStatusClosed ||
           _hingeStatus == UIHingeStatus.UIHingeStatusFullyOpen,
-      windowRegions: pad
+      windowRegions: pad && _reservedRegions
           ? _activeRegions(view, UIViewReservedRegionKind.occlusionRegionKind())
           : const [],
     );
