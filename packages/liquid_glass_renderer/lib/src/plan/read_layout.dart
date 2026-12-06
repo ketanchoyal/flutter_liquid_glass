@@ -732,9 +732,16 @@ final class ReadLayout {
     required double? imageBlur,
     CopyLevels? levels,
   }) {
+    // A frost shader's copy may hold 16 (PlanPolicy.maxFrostShare), which
+    // the frame's composer plans too.
     assert(
-      askedShare == 1 || askedShare == 2 || askedShare == 4 || askedShare == 8,
-      'A copy holds one, two, four or eight device pixels along each side.',
+      askedShare == 1 ||
+          askedShare == 2 ||
+          askedShare == 4 ||
+          askedShare == 8 ||
+          askedShare == 16,
+      'A copy holds one, two, four, eight or sixteen device pixels along '
+      'each side.',
     );
     assert(
       frostLeftOut <= 0 || (levels?.blurs ?? true),
