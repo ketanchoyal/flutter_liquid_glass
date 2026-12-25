@@ -33,7 +33,12 @@ dependencies:
   hooks: ^2.2.0
   jni: ^1.2.1
   jni_flutter: ^1.1.0
-  liquid_glass_renderer: ^1.0.0-dev.3
+  # From this repository, not pub.dev, so an app needs no override.
+  liquid_glass_renderer:
+    git:
+      url: https://github.com/ketanchoyal/flutter_liquid_glass.git
+      ref: widgets-2026-12-23.1
+      path: packages/liquid_glass_renderer
   meta: ^1.16.0
   objective_c: ^9.6.4
 
